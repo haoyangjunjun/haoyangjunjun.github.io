@@ -1,0 +1,19 @@
+{
+  "name": "好氧菌 Blog",
+  "short_name": "haoyangjunjun Blog",
+  "description": "话说英文名多了个jun是因为已经有人用了QAQ",
+  "icons": [{
+    "src": "icons/128.png",
+    "sizes": "128x128",
+    "type": "image/png"
+  }, {
+    "src": "icons/512.png",
+    "sizes": "512x512",
+    "type": "image/png"
+  }],
+  "background_color": "#fff",
+  "theme_color": "#000",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait"
+}

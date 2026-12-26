@@ -1,0 +1,117 @@
+---
+layout: page
+description: "「一个初学者」| 资源都在GitHub上，加载可能比较慢哦"
+---
+
+{% for post in paginator.posts %}
+<div class="post-preview">
+    <a href="{{ post.url | prepend: site.baseurl }}">
+        <h2 class="post-title">
+            {{ post.title }}
+        </h2>
+        {% if post.subtitle %}
+        <h3 class="post-subtitle">
+            {{ post.subtitle }}
+        </h3>
+        {% endif %}
+        <div class="post-content-preview">
+            {% if post.lang == 'en' %}
+                {{ post.content | strip_html | truncate:300 }}
+            {% else %}
+                {{ post.content | strip_html | truncate:200 }}
+            {% endif %}
+        </div>
+    </a>
+    <p class="post-meta">
+        Posted by {% if post.author %}{{ post.author }}{% else %}{{ site.title }}{% endif %} on {{ post.date | date: "%B %-d, %Y" }}
+    </p>
+</div>
+<hr>
+{% endfor %}
+
+<!-- Pager -->
+{% if paginator.total_pages > 1 %}
+<nav class="pagination text-center" style="margin: 30px 0;">
+    <!-- 页码信息 -->
+    <div style="margin-bottom: 10px; color: #999; font-size: 13px;">
+        第 {{ paginator.page }} 页 / 共 {{ paginator.total_pages }} 页（共 {{ paginator.total_posts }} 篇文章）
+    </div>
+    <ul class="pager" style="display: inline-flex; gap: 6px; flex-wrap: wrap; justify-content: center; align-items: center; list-style: none; padding: 0;">
+
+        <!-- 上一页 -->
+        {% if paginator.previous_page %}
+        <li style="display:inline;">
+            <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}" style="padding: 6px 12px; border: 1px solid #ddd; border-radius: 4px; text-decoration: none; color: #555;">&laquo; 上一页</a>
+        </li>
+        {% else %}
+        <li style="display:inline;">
+            <span style="padding: 6px 12px; border: 1px solid #eee; border-radius: 4px; color: #ccc; cursor: not-allowed;">&laquo; 上一页</span>
+        </li>
+        {% endif %}
+
+        <!-- 计算页码范围 -->
+        {% assign start_page = paginator.page | minus: 2 %}
+        {% if start_page < 1 %}
+            {% assign start_page = 1 %}
+        {% endif %}
+
+        {% assign end_page = paginator.page | plus: 2 %}
+        {% if end_page > paginator.total_pages %}
+            {% assign end_page = paginator.total_pages %}
+        {% endif %}
+
+        <!-- 第一页 + 省略号 -->
+        {% if start_page > 1 %}
+        <li style="display:inline;">
+            <a href="{{ '/' | prepend: site.baseurl }}" style="padding: 6px 12px; border: 1px solid #ddd; border-radius: 4px; text-decoration: none; color: #555;">1</a>
+        </li>
+            {% assign start_minus_2 = start_page | minus: 2 %}
+            {% if start_minus_2 > 0 %}
+        <li style="display:inline;"><span style="color: #999; padding: 0 4px;">...</span></li>
+            {% endif %}
+        {% endif %}
+
+        <!-- 页码循环 -->
+        {% for num in (start_page..end_page) %}
+            {% if num == paginator.page %}
+        <li style="display:inline;">
+            <span style="padding: 6px 12px; border: 1px solid #0085a1; border-radius: 4px; background: #0085a1; color: #fff; font-weight: bold;">{{ num }}</span>
+        </li>
+            {% else %}
+                {% if num == 1 %}
+        <li style="display:inline;">
+            <a href="{{ '/' | prepend: site.baseurl }}" style="padding: 6px 12px; border: 1px solid #ddd; border-radius: 4px; text-decoration: none; color: #555;">{{ num }}</a>
+        </li>
+                {% else %}
+        <li style="display:inline;">
+            <a href="{{ site.baseurl }}/page{{ num }}/" style="padding: 6px 12px; border: 1px solid #ddd; border-radius: 4px; text-decoration: none; color: #555;">{{ num }}</a>
+        </li>
+                {% endif %}
+            {% endif %}
+        {% endfor %}
+
+        <!-- 最后一页 + 省略号 -->
+        {% assign total_minus_1 = paginator.total_pages | minus: 1 %}
+        {% if end_page < total_minus_1 %}
+        <li style="display:inline;"><span style="color: #999; padding: 0 4px;">...</span></li>
+        {% endif %}
+        {% if end_page < paginator.total_pages %}
+        <li style="display:inline;">
+            <a href="{{ site.baseurl }}/page{{ paginator.total_pages }}/" style="padding: 6px 12px; border: 1px solid #ddd; border-radius: 4px; text-decoration: none; color: #555;">{{ paginator.total_pages }}</a>
+        </li>
+        {% endif %}
+
+        <!-- 下一页 -->
+        {% if paginator.next_page %}
+        <li style="display:inline;">
+            <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}" style="padding: 6px 12px; border: 1px solid #ddd; border-radius: 4px; text-decoration: none; color: #555;">下一页 &raquo;</a>
+        </li>
+        {% else %}
+        <li style="display:inline;">
+            <span style="padding: 6px 12px; border: 1px solid #eee; border-radius: 4px; color: #ccc; cursor: not-allowed;">下一页 &raquo;</span>
+        </li>
+        {% endif %}
+
+    </ul>
+</nav>
+{% endif %}
